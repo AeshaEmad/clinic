@@ -1,0 +1,12 @@
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Core\bin\Debug\net9.0\ClinicArchive.Core.deps.json
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Core\bin\Debug\net9.0\ClinicArchive.Core.dll
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Core\bin\Debug\net9.0\ClinicArchive.Core.pdb
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Core\obj\Debug\net9.0\ClinicArchive.Core.csproj.AssemblyReference.cache
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Core\obj\Debug\net9.0\ClinicArchive.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Core\obj\Debug\net9.0\ClinicArchive.Core.AssemblyInfoInputs.cache
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Core\obj\Debug\net9.0\ClinicArchive.Core.AssemblyInfo.cs
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Core\obj\Debug\net9.0\ClinicArchive.Core.csproj.CoreCompileInputs.cache
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Core\obj\Debug\net9.0\ClinicArchive.Core.dll
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Core\obj\Debug\net9.0\refint\ClinicArchive.Core.dll
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Core\obj\Debug\net9.0\ClinicArchive.Core.pdb
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Core\obj\Debug\net9.0\ref\ClinicArchive.Core.dll

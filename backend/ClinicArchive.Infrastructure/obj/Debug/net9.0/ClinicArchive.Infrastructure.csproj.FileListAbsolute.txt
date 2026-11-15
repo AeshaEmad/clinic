@@ -1,0 +1,17 @@
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Infrastructure\bin\Debug\net9.0\ClinicArchive.Infrastructure.deps.json
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Infrastructure\bin\Debug\net9.0\ClinicArchive.Infrastructure.runtimeconfig.json
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Infrastructure\bin\Debug\net9.0\ClinicArchive.Infrastructure.dll
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Infrastructure\bin\Debug\net9.0\ClinicArchive.Infrastructure.pdb
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Infrastructure\bin\Debug\net9.0\ClinicArchive.Core.dll
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Infrastructure\bin\Debug\net9.0\ClinicArchive.Core.pdb
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Infrastructure\obj\Debug\net9.0\ClinicArchive.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Infrastructure\obj\Debug\net9.0\ClinicArchive.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Infrastructure\obj\Debug\net9.0\ClinicArchive.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Infrastructure\obj\Debug\net9.0\ClinicArchive.Infrastructure.AssemblyInfo.cs
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Infrastructure\obj\Debug\net9.0\ClinicArchive.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Infrastructure\obj\Debug\net9.0\ClinicAr.1AC82D6E.Up2Date
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Infrastructure\obj\Debug\net9.0\ClinicArchive.Infrastructure.dll
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Infrastructure\obj\Debug\net9.0\refint\ClinicArchive.Infrastructure.dll
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Infrastructure\obj\Debug\net9.0\ClinicArchive.Infrastructure.pdb
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Infrastructure\obj\Debug\net9.0\ClinicArchive.Infrastructure.genruntimeconfig.cache
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.Infrastructure\obj\Debug\net9.0\ref\ClinicArchive.Infrastructure.dll

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ClinicArchive.API/ClinicArchive.API.csproj" />
+  <Project Path="ClinicArchive.Core/ClinicArchive.Core.csproj" />
+  <Project Path="ClinicArchive.Infrastructure/ClinicArchive.Infrastructure.csproj" />
+</Solution>
