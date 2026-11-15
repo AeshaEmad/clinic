@@ -1,0 +1,14 @@
+# Build outputs & dependencies
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+*.user
+*.suo
+.vs/
+.idea/
+.vscode/
+
+# Private Storage (preserve directory structure)
+backend/ClinicArchive.API/PrivateStorage/Prescriptions/*
+!backend/ClinicArchive.API/PrivateStorage/Prescriptions/.gitkeep
