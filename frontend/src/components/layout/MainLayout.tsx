@@ -7,7 +7,7 @@ export const MainLayout: React.FC = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-slate-50">
+    <div className="flex h-screen w-screen overflow-hidden bg-[#FAF7F2]">
       {/* Landscape Persistent Sidebar */}
       <div className="hidden lg:flex flex-shrink-0">
         <Sidebar />

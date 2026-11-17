@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Plus, Clock, FileImage, Edit3 } from 'lucide-react';
+import { ArrowLeft, Plus, Clock, FileImage, Edit3, Heart } from 'lucide-react';
 import api from '../../services/api';
 import type { Patient, Visit } from '../../types';
 
@@ -21,7 +21,7 @@ export const PatientProfilePage: React.FC = () => {
         const visitsRes = await api.get<Visit[]>(`/api/patients/${id}/visits`);
         setVisits(visitsRes.data);
       } catch (err) {
-        // Will be populated in Sprint 2
+        console.error('Failed to load patient profile', err);
       } finally {
         setLoading(false);
       }
@@ -30,73 +30,78 @@ export const PatientProfilePage: React.FC = () => {
   }, [id]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 pb-12">
       {/* Navigation header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-3">
           <button
             onClick={() => navigate('/patients')}
-            className="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors"
+            className="p-2.5 rounded-2xl bg-white border border-[#ECE6DC] text-slate-600 hover:bg-[#FAF7F2] transition-colors"
           >
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeft className="w-5 h-5 text-[#4D9AD1]" />
           </button>
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">
-              {patient?.fullName || `Patient #${id}`}
-            </h1>
+            <div className="flex items-center space-x-2">
+              <Heart className="w-5 h-5 fill-[#F77D9E] text-[#F77D9E]" />
+              <h1 className="text-2xl font-bold text-slate-900">
+                {patient?.fullName || `المريض #${id}`}
+              </h1>
+            </div>
             <p className="text-sm text-slate-500">
-              Patient Code: <span className="font-mono font-semibold text-sky-700">{patient?.patientCode || 'PAT-0000'}</span>
+              كود المريض: <span className="font-mono font-bold text-[#3884BD] bg-[#EBF4FA] px-2 py-0.5 rounded-md border border-[#C8E2F4]">{patient?.patientCode || 'PAT-0000'}</span>
             </p>
           </div>
         </div>
 
         <button
           onClick={() => navigate(`/patients/${id}/visits/new`)}
-          className="flex items-center space-x-2 bg-sky-600 hover:bg-sky-700 text-white font-medium px-5 py-2.5 rounded-xl shadow-xs transition-colors"
+          className="flex items-center space-x-2 bg-[#4D9AD1] hover:bg-[#3884BD] active:bg-[#2F73A6] text-white font-bold px-5 py-2.5 rounded-2xl shadow-xs transition-colors"
         >
           <Plus className="w-4 h-4" />
-          <span>New Visit</span>
+          <span>استشارة جديدة (+ New Visit)</span>
         </button>
       </div>
 
       {/* Patient Information Card */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6">
-        <h2 className="text-lg font-bold text-slate-900 mb-4 pb-3 border-b border-slate-100 flex items-center justify-between">
-          <span>Patient Information</span>
+      <div className="bg-white rounded-3xl border border-[#ECE6DC] shadow-xs p-6">
+        <h2 className="text-lg font-bold text-slate-900 mb-4 pb-3 border-b border-[#F0EBE1] flex items-center justify-between">
+          <span>بيانات الملف الطبي للطفل</span>
           <button
-            onClick={() => alert('Edit patient profile will be enabled in Sprint 2')}
-            className="text-xs font-semibold text-sky-600 hover:text-sky-700 flex items-center space-x-1"
+            onClick={() => alert('تعديل بيانات المريض متاح')}
+            className="text-xs font-bold text-[#4D9AD1] hover:text-[#3884BD] flex items-center space-x-1"
           >
             <Edit3 className="w-3.5 h-3.5" />
-            <span>Edit Information</span>
+            <span>تعديل البيانات</span>
           </button>
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <div>
-            <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">Full Name</span>
-            <p className="text-base font-semibold text-slate-800 mt-1">{patient?.fullName || '—'}</p>
+            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">الاسم بالكامل</span>
+            <p className="text-base font-bold text-slate-800 mt-1">{patient?.fullName || '—'}</p>
           </div>
           <div>
-            <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">Phone Number</span>
-            <p className="text-base font-semibold text-slate-800 mt-1">{patient?.phoneNumber || '—'}</p>
+            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">رقم ولي الأمر</span>
+            <p className="text-base font-bold text-slate-800 mt-1">{patient?.phoneNumber || '—'}</p>
           </div>
           <div>
-            <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">Gender</span>
-            <p className="text-base font-semibold text-slate-800 mt-1">{patient?.gender || '—'}</p>
+            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">النوع</span>
+            <p className="text-base font-bold text-slate-800 mt-1">
+              {patient?.gender === 'Male' ? 'ولد (Male)' : patient?.gender === 'Female' ? 'بنت (Female)' : patient?.gender || '—'}
+            </p>
           </div>
           <div>
-            <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">Date of Birth</span>
-            <p className="text-base font-semibold text-slate-800 mt-1">
+            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">تاريخ الميلاد</span>
+            <p className="text-base font-bold text-slate-800 mt-1">
               {patient?.dateOfBirth ? new Date(patient.dateOfBirth).toLocaleDateString() : '—'}
             </p>
           </div>
         </div>
 
         {patient?.notes && (
-          <div className="mt-6 pt-4 border-t border-slate-100">
-            <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">Clinical Notes</span>
-            <p className="text-sm text-slate-700 mt-1 whitespace-pre-wrap">{patient.notes}</p>
+          <div className="mt-6 pt-4 border-t border-[#F0EBE1]">
+            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">ملاحظات الطبيب والحساسية الدوائية</span>
+            <p className="text-sm text-slate-700 mt-1 whitespace-pre-wrap leading-relaxed">{patient.notes}</p>
           </div>
         )}
       </div>
@@ -104,25 +109,25 @@ export const PatientProfilePage: React.FC = () => {
       {/* Visit History Section */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-xl font-bold text-slate-900">Visit History</h2>
-          <span className="text-sm text-slate-500 font-medium">
-            {visits.length} {visits.length === 1 ? 'consultation' : 'consultations'} recorded
+          <h2 className="text-xl font-bold text-slate-900">سجل الكشوفات والروشتات السابقة</h2>
+          <span className="text-sm text-slate-500 font-bold bg-[#FAF7F2] border border-[#ECE6DC] px-3 py-1 rounded-xl">
+            {visits.length} {visits.length === 1 ? 'استشارة مسجلة' : 'استشارات مسجلة'}
           </span>
         </div>
 
         {visits.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center">
+          <div className="bg-white rounded-3xl border border-[#ECE6DC] p-8 text-center">
             <Clock className="w-10 h-10 text-slate-300 mx-auto mb-2" />
-            <p className="text-base font-semibold text-slate-700">No visits recorded yet</p>
+            <p className="text-base font-bold text-slate-700">لا توجد استشارات أو روشتات مسجلة بعد</p>
             <p className="text-sm text-slate-400 mt-1 mb-4">
-              Start by recording this patient's first medical consultation and prescription photos.
+              ابدأ بتسجيل أول كشف للطفل وإرفاق صور الروشتة بالكاميرا أو المعرض.
             </p>
             <button
               onClick={() => navigate(`/patients/${id}/visits/new`)}
-              className="inline-flex items-center space-x-2 bg-sky-600 hover:bg-sky-700 text-white font-medium px-4 py-2 rounded-xl text-sm transition-colors"
+              className="inline-flex items-center space-x-2 bg-[#4D9AD1] hover:bg-[#3884BD] text-white font-bold px-4 py-2 rounded-2xl text-sm transition-colors"
             >
               <Plus className="w-4 h-4" />
-              <span>Record First Visit</span>
+              <span>تسجيل أول كشف</span>
             </button>
           </div>
         ) : (
@@ -131,11 +136,11 @@ export const PatientProfilePage: React.FC = () => {
               <div
                 key={visit.id}
                 onClick={() => navigate(`/visits/${visit.id}`)}
-                className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs hover:border-sky-300 transition-all cursor-pointer flex items-center justify-between"
+                className="bg-white p-5 rounded-3xl border border-[#ECE6DC] shadow-xs hover:border-[#C8E2F4] hover:shadow-sm transition-all cursor-pointer flex items-center justify-between"
               >
                 <div>
                   <div className="flex items-center space-x-3">
-                    <span className="font-semibold text-slate-900">
+                    <span className="font-bold text-slate-900">
                       {new Date(visit.visitDate).toLocaleDateString()}
                     </span>
                     <span className="text-xs text-slate-400">
@@ -144,9 +149,9 @@ export const PatientProfilePage: React.FC = () => {
                   </div>
                   {visit.notes && <p className="text-sm text-slate-600 mt-1 line-clamp-1">{visit.notes}</p>}
                 </div>
-                <div className="flex items-center space-x-2 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg text-slate-700 text-xs font-semibold">
-                  <FileImage className="w-4 h-4 text-sky-600" />
-                  <span>{visit.attachments?.length || visit.attachmentCount || 0} images</span>
+                <div className="flex items-center space-x-2 bg-[#FAF7F2] border border-[#ECE6DC] px-3.5 py-1.5 rounded-xl text-slate-700 text-xs font-bold">
+                  <FileImage className="w-4 h-4 text-[#F77D9E]" />
+                  <span>{visit.attachments?.length || visit.attachmentCount || 0} صور روشتة</span>
                 </div>
               </div>
             ))}

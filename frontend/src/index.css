@@ -1,21 +1,44 @@
 @import "tailwindcss";
 
+@theme {
+  --color-brand-blue: #4D9AD1;
+  --color-brand-blue-hover: #3884BD;
+  --color-brand-blue-light: #EBF4FA;
+  --color-brand-blue-border: #C8E2F4;
+  
+  --color-brand-pink: #F77D9E;
+  --color-brand-pink-hover: #E35C83;
+  --color-brand-pink-light: #FDF2F5;
+  --color-brand-pink-border: #F9CAD7;
+
+  --color-brand-yellow: #FDD663;
+  --color-brand-yellow-hover: #F2C43E;
+  --color-brand-yellow-light: #FEF9EB;
+  --color-brand-yellow-border: #FCE6A4;
+
+  --color-brand-cream: #FAF7F2;
+  --color-brand-card: #FFFFFF;
+  --color-brand-border: #ECE6DC;
+  --color-brand-text: #2D3748;
+}
+
 @layer base {
   :root {
-    --primary: #0284c7;
-    --primary-hover: #0369a1;
-    --teal-accent: #0d9488;
-    --bg-main: #f8fafc;
+    --primary: #4D9AD1;
+    --primary-hover: #3884BD;
+    --pink-accent: #F77D9E;
+    --yellow-accent: #FDD663;
+    --bg-main: #FAF7F2;
     --card-bg: #ffffff;
-    --border-color: #e2e8f0;
+    --border-color: #ECE6DC;
   }
 
   html, body {
     margin: 0;
     padding: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background-color: #f8fafc;
-    color: #0f172a;
+    background-color: #FAF7F2;
+    color: #2D3748;
     -webkit-tap-highlight-color: transparent;
     user-select: none;
     touch-action: manipulation;
@@ -29,6 +52,7 @@
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    background-color: #FAF7F2;
   }
 }
 
@@ -39,14 +63,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #F3ECE2;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #D8CEBE;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #B8AC98;
 }

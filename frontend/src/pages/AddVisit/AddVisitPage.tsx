@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Camera as CameraIcon, Image as ImageIcon, ArrowLeft, Trash2, Save, AlertCircle, RotateCw } from 'lucide-react';
+import { Camera as CameraIcon, Image as ImageIcon, ArrowLeft, Trash2, Save, AlertCircle, RotateCw, Heart } from 'lucide-react';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { Capacitor } from '@capacitor/core';
 import api from '../../services/api';
@@ -34,7 +34,6 @@ export const AddVisitPage: React.FC = () => {
   const fileInputCameraRef = useRef<HTMLInputElement>(null);
   const fileInputGalleryRef = useRef<HTMLInputElement>(null);
 
-  // Fetch Patient record for read-only header info
   useEffect(() => {
     const fetchPatient = async () => {
       try {
@@ -42,7 +41,7 @@ export const AddVisitPage: React.FC = () => {
         setPatient(response.data);
       } catch (err) {
         console.error('Failed to load patient details', err);
-        setError('Could not load patient information. Please verify the patient ID.');
+        setError('تعذر تحميل بيانات المريض. يرجى التحقق من الرقم التعريفي.');
       } finally {
         setLoadingPatient(false);
       }
@@ -53,14 +52,12 @@ export const AddVisitPage: React.FC = () => {
     }
   }, [patientId]);
 
-  // Clean up object URLs on unmount
   useEffect(() => {
     return () => {
       selectedImages.forEach((img) => URL.revokeObjectURL(img.previewUrl));
     };
   }, [selectedImages]);
 
-  // Helper to append files safely
   const addFilesToSelection = async (newFiles: File[]) => {
     const validExtensions = ['image/jpeg', 'image/png', 'image/webp'];
     const processedItems: SelectedImageItem[] = [];
@@ -70,7 +67,6 @@ export const AddVisitPage: React.FC = () => {
         continue;
       }
 
-      // Compress large images while keeping text sharp
       const compressed = await compressPrescriptionImage(file);
       const previewUrl = URL.createObjectURL(compressed);
 
@@ -88,7 +84,6 @@ export const AddVisitPage: React.FC = () => {
     }
   };
 
-  // Camera Action (Capacitor Native or Web Fallback)
   const handleTakePhoto = async () => {
     if (Capacitor.isNativePlatform()) {
       try {
@@ -106,9 +101,7 @@ export const AddVisitPage: React.FC = () => {
           await addFilesToSelection([file]);
         }
       } catch (err: any) {
-        // User cancelled camera or permission rejected
         if (!err.message?.includes('User cancelled')) {
-          console.warn('Native camera error, using fallback:', err);
           fileInputCameraRef.current?.click();
         }
       }
@@ -117,7 +110,6 @@ export const AddVisitPage: React.FC = () => {
     }
   };
 
-  // Gallery Action (Capacitor Native or Web Fallback)
   const handleChooseGallery = async () => {
     if (Capacitor.isNativePlatform()) {
       try {
@@ -139,7 +131,6 @@ export const AddVisitPage: React.FC = () => {
         }
       } catch (err: any) {
         if (!err.message?.includes('User cancelled')) {
-          console.warn('Native gallery error, using fallback:', err);
           fileInputGalleryRef.current?.click();
         }
       }
@@ -151,7 +142,7 @@ export const AddVisitPage: React.FC = () => {
   const handleFileInputChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
       await addFilesToSelection(Array.from(e.target.files));
-      e.target.value = ''; // Reset input so same file can be re-selected if removed
+      e.target.value = '';
     }
   };
 
@@ -169,7 +160,7 @@ export const AddVisitPage: React.FC = () => {
     e.preventDefault();
 
     if (selectedImages.length === 0) {
-      setError('A completed visit must have at least one prescription image attached.');
+      setError('يجب إرفاق صورة روشتة واحدة على الأقل قبل حفظ الاستشارة.');
       return;
     }
 
@@ -182,7 +173,6 @@ export const AddVisitPage: React.FC = () => {
       formData.append('notes', notes.trim());
       formData.append('visitDate', visitDate.toISOString());
 
-      // Append all prescription images
       selectedImages.forEach((img) => {
         formData.append('files', img.file, img.file.name);
       });
@@ -200,12 +190,11 @@ export const AddVisitPage: React.FC = () => {
       });
 
       setUploadProgress(100);
-
       const createdVisit = response.data;
       navigate(`/visits/${createdVisit.id}`);
     } catch (err: any) {
       console.error('Failed to create visit', err);
-      const msg = err.response?.data?.message || 'Failed to upload prescription images and record visit. Please try again.';
+      const msg = err.response?.data?.message || 'فشل حفظ الاستشارة وصور الروشتات، يرجى إعادة المحاولة.';
       setError(msg);
       setUploadProgress(0);
     } finally {
@@ -215,7 +204,6 @@ export const AddVisitPage: React.FC = () => {
 
   return (
     <div className="max-w-4xl mx-auto space-y-6 pb-12">
-      {/* Hidden file inputs for web fallback */}
       <input
         type="file"
         ref={fileInputCameraRef}
@@ -238,45 +226,47 @@ export const AddVisitPage: React.FC = () => {
         <button
           onClick={() => navigate(-1)}
           disabled={isSubmitting}
-          className="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors disabled:opacity-50"
+          className="p-2.5 rounded-2xl bg-white border border-[#ECE6DC] text-slate-600 hover:bg-[#FAF7F2] transition-colors disabled:opacity-50"
         >
-          <ArrowLeft className="w-5 h-5" />
+          <ArrowLeft className="w-5 h-5 text-[#4D9AD1]" />
         </button>
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Record New Consultation</h1>
-          <p className="text-sm text-slate-500">Capture prescription photos and consultation notes.</p>
+          <div className="flex items-center space-x-2">
+            <Heart className="w-5 h-5 fill-[#F77D9E] text-[#F77D9E]" />
+            <h1 className="text-2xl font-bold text-slate-900">تسجيل استشارة وكشف جديد</h1>
+          </div>
+          <p className="text-sm text-slate-500">التقاط صور الروشتات الطبية وتدوين ملاحظات الكشف.</p>
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 space-y-6 shadow-xs">
-        {/* Error notification banner */}
+      <form onSubmit={handleSubmit} className="bg-white rounded-3xl border border-[#ECE6DC] p-6 md:p-8 space-y-6 shadow-xs">
         {error && (
-          <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-start space-x-3">
+          <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-start space-x-3 font-medium">
             <AlertCircle className="w-5 h-5 flex-shrink-0 text-rose-500 mt-0.5" />
             <div className="flex-1">
-              <span className="font-semibold">Error:</span> {error}
+              <span>{error}</span>
             </div>
           </div>
         )}
 
         {/* Read-Only Patient & Date Information */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 bg-slate-50/80 rounded-xl border border-slate-200">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 bg-[#FAF7F2]/80 rounded-2xl border border-[#ECE6DC]">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Patient Name</span>
-            <p className="text-base font-bold text-slate-800 mt-0.5">
-              {loadingPatient ? 'Loading patient...' : patient ? `${patient.fullName} (${patient.patientCode})` : '—'}
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">اسم المريض (Patient)</span>
+            <p className="text-base font-bold text-slate-900 mt-0.5">
+              {loadingPatient ? 'جاري التحميل...' : patient ? `${patient.fullName} (${patient.patientCode})` : '—'}
             </p>
           </div>
           <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Consultation Date & Time</span>
-            <p className="text-base font-semibold text-slate-800 mt-0.5">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">تاريخ ووقت الاستشارة</span>
+            <p className="text-base font-bold text-slate-900 mt-0.5">
               {visitDate.toLocaleDateString(undefined, {
                 weekday: 'short',
                 year: 'numeric',
                 month: 'short',
                 day: 'numeric',
               })}{' '}
-              at {visitDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+              - {visitDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
             </p>
           </div>
         </div>
@@ -285,45 +275,45 @@ export const AddVisitPage: React.FC = () => {
         <div>
           <div className="flex items-center justify-between mb-3">
             <label className="block text-sm font-bold text-slate-800">
-              Prescription Images <span className="text-rose-500">* (at least 1 image required)</span>
+              صور الروشتات الطبية <span className="text-[#F77D9E]">* (صورة واحدة على الأقل مطلوبة)</span>
             </label>
-            <span className="text-xs font-semibold px-2.5 py-1 bg-sky-50 text-sky-700 rounded-lg border border-sky-100">
-              {selectedImages.length} {selectedImages.length === 1 ? 'image' : 'images'} selected
+            <span className="text-xs font-bold px-2.5 py-1 bg-[#EBF4FA] text-[#3884BD] rounded-xl border border-[#C8E2F4]">
+              {selectedImages.length} {selectedImages.length === 1 ? 'صورة مختارة' : 'صور مختارة'}
             </span>
           </div>
 
-          {/* Action Buttons: Camera & Gallery */}
+          {/* Action Buttons: Camera (Blue) & Gallery (Pink) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <button
               type="button"
               onClick={handleTakePhoto}
               disabled={isSubmitting}
-              className="flex items-center justify-center space-x-3 p-5 rounded-2xl border-2 border-dashed border-sky-300 bg-sky-50/60 hover:bg-sky-100/60 active:bg-sky-200/50 cursor-pointer transition-all text-sky-800 font-semibold text-base min-h-[72px] disabled:opacity-50"
+              className="flex items-center justify-center space-x-3 p-5 rounded-3xl border-2 border-dashed border-[#C8E2F4] bg-[#EBF4FA]/60 hover:bg-[#EBF4FA] active:bg-[#D4EBF8] cursor-pointer transition-all text-[#3884BD] font-bold text-base min-h-[72px] disabled:opacity-50"
             >
-              <CameraIcon className="w-6 h-6 text-sky-600" />
-              <span>Take Photo (Camera)</span>
+              <CameraIcon className="w-6 h-6 text-[#4D9AD1]" />
+              <span>التقاط صورة بالكاميرا (Take Photo)</span>
             </button>
 
             <button
               type="button"
               onClick={handleChooseGallery}
               disabled={isSubmitting}
-              className="flex items-center justify-center space-x-3 p-5 rounded-2xl border-2 border-dashed border-teal-300 bg-teal-50/60 hover:bg-teal-100/60 active:bg-teal-200/50 cursor-pointer transition-all text-teal-800 font-semibold text-base min-h-[72px] disabled:opacity-50"
+              className="flex items-center justify-center space-x-3 p-5 rounded-3xl border-2 border-dashed border-[#F9CAD7] bg-[#FDF2F5]/60 hover:bg-[#FDF2F5] active:bg-[#FCE7EE] cursor-pointer transition-all text-[#E35C83] font-bold text-base min-h-[72px] disabled:opacity-50"
             >
-              <ImageIcon className="w-6 h-6 text-teal-600" />
-              <span>Choose from Gallery</span>
+              <ImageIcon className="w-6 h-6 text-[#F77D9E]" />
+              <span>اختيار من المعرض (Choose Gallery)</span>
             </button>
           </div>
 
           {/* Selected Images Grid & Previews */}
           {selectedImages.length > 0 && (
-            <div className="mt-4 p-4 bg-slate-50 rounded-2xl border border-slate-200">
-              <p className="text-xs font-semibold text-slate-500 mb-3">Selected Prescriptions Preview:</p>
+            <div className="mt-4 p-4 bg-[#FAF7F2] rounded-3xl border border-[#ECE6DC]">
+              <p className="text-xs font-bold text-slate-500 mb-3">معاينة صور الروشتات المرفقة:</p>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
                 {selectedImages.map((img, index) => (
                   <div
                     key={img.id}
-                    className="relative group rounded-xl overflow-hidden aspect-square border border-slate-200 bg-white shadow-xs"
+                    className="relative group rounded-2xl overflow-hidden aspect-square border border-[#ECE6DC] bg-white shadow-xs"
                   >
                     <img
                       src={img.previewUrl}
@@ -337,8 +327,8 @@ export const AddVisitPage: React.FC = () => {
                       type="button"
                       onClick={() => removeImage(img.id)}
                       disabled={isSubmitting}
-                      className="absolute top-2 right-2 p-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-lg shadow-md transition-colors"
-                      title="Remove image"
+                      className="absolute top-2 right-2 p-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl shadow-md transition-colors"
+                      title="حذف الصورة"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -352,7 +342,7 @@ export const AddVisitPage: React.FC = () => {
         {/* Consultation Notes */}
         <div>
           <label htmlFor="notes" className="block text-sm font-bold text-slate-800 mb-2">
-            Consultation Notes & Diagnosis <span className="text-xs font-normal text-slate-400">(optional)</span>
+            ملاحظات التشخيص والأدوية <span className="text-xs font-normal text-slate-400">(اختياري)</span>
           </label>
           <textarea
             id="notes"
@@ -360,24 +350,24 @@ export const AddVisitPage: React.FC = () => {
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             disabled={isSubmitting}
-            placeholder="Document diagnosis, prescribed medications, dosages, follow-up recommendations..."
-            className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white text-base disabled:opacity-60"
+            placeholder="سجل ملاحظات الكشف، الجرعات، التوصيات الطبية، وميعاد المتابعة القادمة..."
+            className="w-full p-4 bg-[#FAF7F2]/60 border border-[#ECE6DC] rounded-2xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4D9AD1] focus:bg-white text-base disabled:opacity-60 transition-colors"
           />
         </div>
 
         {/* Upload Progress Bar */}
         {isSubmitting && (
-          <div className="space-y-2 p-4 bg-sky-50 rounded-xl border border-sky-100">
-            <div className="flex items-center justify-between text-xs font-semibold text-sky-800">
+          <div className="space-y-2 p-4 bg-[#EBF4FA] rounded-2xl border border-[#C8E2F4]">
+            <div className="flex items-center justify-between text-xs font-bold text-[#3884BD]">
               <span className="flex items-center space-x-2">
                 <RotateCw className="w-3.5 h-3.5 animate-spin" />
-                <span>Uploading prescription images securely...</span>
+                <span>جاري حفظ الاستشارة ورفع صور الروشتات بأمان...</span>
               </span>
               <span>{uploadProgress}%</span>
             </div>
-            <div className="w-full bg-sky-200/60 rounded-full h-2.5 overflow-hidden">
+            <div className="w-full bg-[#C8E2F4] rounded-full h-2.5 overflow-hidden">
               <div
-                className="bg-sky-600 h-2.5 rounded-full transition-all duration-300"
+                className="bg-[#4D9AD1] h-2.5 rounded-full transition-all duration-300"
                 style={{ width: `${uploadProgress}%` }}
               />
             </div>
@@ -385,35 +375,34 @@ export const AddVisitPage: React.FC = () => {
         )}
 
         {/* Form Actions */}
-        <div className="pt-4 border-t border-slate-200 flex items-center justify-end space-x-3">
+        <div className="pt-4 border-t border-[#F0EBE1] flex items-center justify-end space-x-3">
           <button
             type="button"
             onClick={() => navigate(-1)}
             disabled={isSubmitting}
-            className="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 transition-colors disabled:opacity-50"
+            className="px-5 py-3 rounded-2xl border border-[#ECE6DC] text-slate-700 font-bold hover:bg-[#FAF7F2] transition-colors disabled:opacity-50"
           >
-            Cancel
+            إلغاء (Cancel)
           </button>
           <button
-            type="button"
-            onClick={handleSubmit}
+            type="submit"
             disabled={isSubmitting || selectedImages.length === 0}
-            className="flex items-center space-x-2 px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 active:bg-sky-800 text-white font-semibold shadow-xs transition-colors disabled:opacity-50 disabled:cursor-not-allowed min-w-[140px] justify-center"
+            className="flex items-center space-x-2 px-6 py-3 rounded-2xl bg-[#4D9AD1] hover:bg-[#3884BD] active:bg-[#2F73A6] text-white font-bold shadow-xs transition-colors disabled:opacity-50 disabled:cursor-not-allowed min-w-[150px] justify-center"
           >
             {isSubmitting ? (
               <>
                 <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                <span>Saving...</span>
+                <span>جاري الحفظ...</span>
               </>
             ) : (
               <>
                 <Save className="w-5 h-5" />
-                <span>Save Visit</span>
+                <span>حفظ الاستشارة</span>
               </>
             )}
           </button>
         </div>
-      </div>
+      </form>
     </div>
   );
 };
