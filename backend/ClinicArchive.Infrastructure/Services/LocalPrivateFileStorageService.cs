@@ -15,16 +15,20 @@ public class LocalPrivateFileStorageService : IFileStorageService
         
         // Base path from configuration, or fallback to a private App_Data folder outside wwwroot
         var configuredPath = configuration["FileStorage:BasePath"];
+        string rawPath;
         if (string.IsNullOrWhiteSpace(configuredPath))
         {
-            _storageBasePath = Path.Combine(AppContext.BaseDirectory, "PrivateStorage", "Prescriptions");
+            rawPath = Path.Combine(AppContext.BaseDirectory, "PrivateStorage", "Prescriptions");
         }
         else
         {
-            _storageBasePath = Path.IsPathRooted(configuredPath) 
+            rawPath = Path.IsPathRooted(configuredPath) 
                 ? configuredPath 
                 : Path.Combine(AppContext.BaseDirectory, configuredPath);
         }
+
+        // Always fully normalize base path with platform directory separators
+        _storageBasePath = Path.GetFullPath(rawPath).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
 
         if (!Directory.Exists(_storageBasePath))
         {
@@ -58,24 +62,24 @@ public class LocalPrivateFileStorageService : IFileStorageService
         }
 
         var fullPath = Path.Combine(targetDir, storedFileName);
-        var storageKey = Path.Combine(subDir, storedFileName).Replace('\\', '/');
+        var storageKey = $"{subDir}/{storedFileName}";
 
         using (var outputStream = new FileStream(fullPath, FileMode.Create, FileAccess.Write, FileShare.None, 4096, true))
         {
             await fileStream.CopyToAsync(outputStream, cancellationToken);
         }
 
-        _logger.LogInformation("Saved private file {OriginalName} as {StoredName} at key {StorageKey}", originalFileName, storedFileName, storageKey);
+        _logger.LogInformation("Saved private prescription file {OriginalName} as {StoredName} at key {StorageKey}", originalFileName, storedFileName, storageKey);
         return storageKey;
     }
 
     public Task<(Stream stream, string contentType, string fileName)?> GetFileAsync(string storageKey, CancellationToken cancellationToken = default)
     {
         // Sanitize storage key to avoid path traversal
-        var normalizedKey = storageKey.Replace('/', Path.DirectorySeparatorChar).Replace('\\', Path.DirectorySeparatorChar);
+        var normalizedKey = storageKey.Replace('/', Path.DirectorySeparatorChar).Replace('\\', Path.DirectorySeparatorChar).TrimStart(Path.DirectorySeparatorChar);
         var fullPath = Path.GetFullPath(Path.Combine(_storageBasePath, normalizedKey));
 
-        // Security check: ensure path is within base storage path
+        // Security check: ensure path is strictly within base storage path
         if (!fullPath.StartsWith(_storageBasePath, StringComparison.OrdinalIgnoreCase))
         {
             _logger.LogWarning("Potential path traversal attempt detected: {StorageKey}", storageKey);
@@ -84,6 +88,7 @@ public class LocalPrivateFileStorageService : IFileStorageService
 
         if (!File.Exists(fullPath))
         {
+            _logger.LogWarning("File not found on disk at {FullPath} for storage key {StorageKey}", fullPath, storageKey);
             return Task.FromResult<(Stream stream, string contentType, string fileName)?>(null);
         }
 
@@ -102,7 +107,7 @@ public class LocalPrivateFileStorageService : IFileStorageService
 
     public Task<bool> DeleteFileAsync(string storageKey, CancellationToken cancellationToken = default)
     {
-        var normalizedKey = storageKey.Replace('/', Path.DirectorySeparatorChar).Replace('\\', Path.DirectorySeparatorChar);
+        var normalizedKey = storageKey.Replace('/', Path.DirectorySeparatorChar).Replace('\\', Path.DirectorySeparatorChar).TrimStart(Path.DirectorySeparatorChar);
         var fullPath = Path.GetFullPath(Path.Combine(_storageBasePath, normalizedKey));
 
         if (!fullPath.StartsWith(_storageBasePath, StringComparison.OrdinalIgnoreCase))
@@ -123,7 +128,7 @@ public class LocalPrivateFileStorageService : IFileStorageService
 
     public Task<bool> FileExistsAsync(string storageKey, CancellationToken cancellationToken = default)
     {
-        var normalizedKey = storageKey.Replace('/', Path.DirectorySeparatorChar).Replace('\\', Path.DirectorySeparatorChar);
+        var normalizedKey = storageKey.Replace('/', Path.DirectorySeparatorChar).Replace('\\', Path.DirectorySeparatorChar).TrimStart(Path.DirectorySeparatorChar);
         var fullPath = Path.GetFullPath(Path.Combine(_storageBasePath, normalizedKey));
 
         if (!fullPath.StartsWith(_storageBasePath, StringComparison.OrdinalIgnoreCase))

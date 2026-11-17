@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Users, CalendarCheck, UserPlus, Search, Activity, ArrowUpRight } from 'lucide-react';
+import { Users, CalendarCheck, UserPlus, Search, Activity, ArrowRight, Clock, Plus, Phone } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../services/api';
 import type { DashboardSummary } from '../../types';
@@ -11,18 +11,19 @@ export const DashboardPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
-    const fetchDashboardData = async () => {
-      try {
-        const response = await api.get<DashboardSummary>('/api/dashboard/summary');
-        setSummary(response.data);
-      } catch (err) {
-        // In Sprint 1 dashboard endpoint is being prepared
-      } finally {
-        setLoading(false);
-      }
-    };
     fetchDashboardData();
   }, []);
+
+  const fetchDashboardData = async () => {
+    try {
+      const response = await api.get<DashboardSummary>('/api/dashboard/summary');
+      setSummary(response.data);
+    } catch (err) {
+      console.error('Failed to load dashboard summary', err);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -115,27 +116,121 @@ export const DashboardPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Quick Launch / Architecture Summary for Sprint 1 */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
-        <h2 className="text-lg font-bold text-slate-900 mb-2">System Architecture & Database</h2>
-        <p className="text-slate-600 text-sm mb-4">
-          Sprint 1 establishes the SQL Server Express database, EF Core entities, ASP.NET Core Identity authentication, and the tablet-first frontend layout.
-        </p>
-        <div className="flex flex-wrap gap-3">
-          <button
-            onClick={() => navigate('/patients')}
-            className="flex items-center space-x-2 text-sky-700 bg-sky-50 hover:bg-sky-100 font-medium px-4 py-2 rounded-xl text-sm transition-colors border border-sky-100"
-          >
-            <span>Browse Patients</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </button>
-          <button
-            onClick={() => navigate('/settings')}
-            className="flex items-center space-x-2 text-slate-700 bg-slate-100 hover:bg-slate-200 font-medium px-4 py-2 rounded-xl text-sm transition-colors"
-          >
-            <span>System Settings</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </button>
+      {/* Two Column Section: Recently Added Patients & Recent Visits */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Recently Added Patients */}
+        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+              <h2 className="text-lg font-bold text-slate-900 flex items-center space-x-2">
+                <Users className="w-5 h-5 text-sky-600" />
+                <span>Recently Added Patients</span>
+              </h2>
+              <button
+                onClick={() => navigate('/patients')}
+                className="text-xs font-semibold text-sky-600 hover:text-sky-700 flex items-center space-x-1"
+              >
+                <span>View All</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            {(!summary?.recentPatients || summary.recentPatients.length === 0) ? (
+              <p className="text-slate-400 text-sm py-4 text-center">No patients registered yet.</p>
+            ) : (
+              <div className="space-y-3">
+                {summary.recentPatients.map((patient) => (
+                  <div
+                    key={patient.id}
+                    onClick={() => navigate(`/patients/${patient.id}`)}
+                    className="p-3.5 rounded-xl border border-slate-100 bg-slate-50/60 hover:bg-sky-50/50 hover:border-sky-200 cursor-pointer transition-colors flex items-center justify-between"
+                  >
+                    <div>
+                      <div className="flex items-center space-x-2">
+                        <span className="font-semibold text-slate-900 text-sm">{patient.fullName}</span>
+                        <span className="font-mono text-xs text-sky-700 bg-sky-50 px-2 py-0.5 rounded border border-sky-100">
+                          {patient.patientCode}
+                        </span>
+                      </div>
+                      {patient.phoneNumber && (
+                        <div className="flex items-center text-xs text-slate-500 mt-1 space-x-1">
+                          <Phone className="w-3 h-3 text-slate-400" />
+                          <span>{patient.phoneNumber}</span>
+                        </div>
+                      )}
+                    </div>
+                    <span className="text-xs text-slate-400">
+                      {new Date(patient.createdAt).toLocaleDateString()}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="mt-4 pt-3 border-t border-slate-100">
+            <button
+              onClick={() => navigate('/patients/new')}
+              className="w-full py-2.5 rounded-xl border border-sky-200 text-sky-700 hover:bg-sky-50 font-semibold text-sm flex items-center justify-center space-x-2 transition-colors"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Register New Patient</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Recent Consultations */}
+        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+              <h2 className="text-lg font-bold text-slate-900 flex items-center space-x-2">
+                <Clock className="w-5 h-5 text-teal-600" />
+                <span>Recent Consultations</span>
+              </h2>
+              <button
+                onClick={() => navigate('/patients')}
+                className="text-xs font-semibold text-teal-600 hover:text-teal-700 flex items-center space-x-1"
+              >
+                <span>Browse Records</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            {(!summary?.recentVisits || summary.recentVisits.length === 0) ? (
+              <p className="text-slate-400 text-sm py-4 text-center">No consultations recorded yet.</p>
+            ) : (
+              <div className="space-y-3">
+                {summary.recentVisits.map((visit) => (
+                  <div
+                    key={visit.id}
+                    onClick={() => navigate(`/visits/${visit.id}`)}
+                    className="p-3.5 rounded-xl border border-slate-100 bg-slate-50/60 hover:bg-teal-50/50 hover:border-teal-200 cursor-pointer transition-colors flex items-center justify-between"
+                  >
+                    <div>
+                      <div className="flex items-center space-x-2">
+                        <span className="font-semibold text-slate-900 text-sm">{visit.patientName}</span>
+                        <span className="font-mono text-xs text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">
+                          {visit.patientCode}
+                        </span>
+                      </div>
+                      {visit.notes && (
+                        <p className="text-xs text-slate-600 mt-1 line-clamp-1">{visit.notes}</p>
+                      )}
+                    </div>
+                    <div className="text-right flex-shrink-0 ml-3">
+                      <span className="text-xs font-medium text-slate-500">
+                        {new Date(visit.visitDate).toLocaleDateString()}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-400 text-center">
+            Tap any consultation to inspect notes and prescriptions.
+          </div>
         </div>
       </div>
     </div>
