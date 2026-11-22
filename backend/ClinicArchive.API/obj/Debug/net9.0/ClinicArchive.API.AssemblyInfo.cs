@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ClinicArchive.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3858cc57be5b640e32872cc21b4557db98825a30")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+53a5f101603e1c23664e99f5802b9f33cbc191cb")]
 [assembly: System.Reflection.AssemblyProductAttribute("ClinicArchive.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ClinicArchive.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

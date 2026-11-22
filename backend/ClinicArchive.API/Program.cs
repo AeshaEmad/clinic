@@ -85,20 +85,18 @@ builder.Services.AddControllers()
         options.JsonSerializerOptions.DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull;
     });
 
+// Configure upload body limit for high-res prescription attachments (35MB)
+builder.Services.Configure<Microsoft.AspNetCore.Http.Features.FormOptions>(options =>
+{
+    options.MultipartBodyLengthLimit = 35 * 1024 * 1024;
+});
+
 // 6. Configure CORS for Web & Capacitor Android
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowTabletAndWebOrigins", policy =>
     {
-        policy.WithOrigins(
-                "http://localhost:5173",
-                "https://localhost:5173",
-                "http://localhost:4173",
-                "https://localhost:4173",
-                "capacitor://localhost",
-                "http://localhost",
-                "https://localhost"
-            )
+        policy.SetIsOriginAllowed(origin => true)
             .AllowAnyHeader()
             .AllowAnyMethod()
             .AllowCredentials();
@@ -161,15 +159,16 @@ using (var scope = app.Services.CreateScope())
 // 9. HTTP Pipeline Configuration
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
-if (app.Environment.IsDevelopment())
+// Enable Swagger in all environments (so API and endpoints can be tested online)
+app.UseSwagger();
+app.UseSwaggerUI(c =>
 {
-    app.UseSwagger();
-    app.UseSwaggerUI(c =>
-    {
-        c.SwaggerEndpoint("/swagger/v1/swagger.json", "Clinic Archive API v1");
-        c.RoutePrefix = "swagger";
-    });
-}
+    c.SwaggerEndpoint("/swagger/v1/swagger.json", "Clinic Archive API v1");
+    c.RoutePrefix = "swagger";
+});
+
+// Redirect root to Swagger UI for convenient inspection
+app.MapGet("/", () => Results.Redirect("/swagger"));
 
 app.UseCors("AllowTabletAndWebOrigins");
 

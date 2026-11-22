@@ -174,3 +174,5 @@ C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.API\obj\Debug\net9.0\refint\
 C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.API\obj\Debug\net9.0\ClinicArchive.API.pdb
 C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.API\obj\Debug\net9.0\ClinicArchive.API.genruntimeconfig.cache
 C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.API\obj\Debug\net9.0\ref\ClinicArchive.API.dll
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.API\bin\Debug\net9.0\web.config
+C:\Users\cxbah\Desktop\clinic\backend\ClinicArchive.API\bin\Debug\net9.0\appsettings.Production.json
